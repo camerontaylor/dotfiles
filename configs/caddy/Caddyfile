@@ -563,6 +563,22 @@ syncthing.wedrifid.dev {
 	}
 }
 
+# Idle Obelisk Miner bot dashboard (added 2026-12-06). Backend: the bot's
+# Flask/Socket.IO WebUI on saturn :6001 (bin/obelisk-bot in infra). Wired LAN
+# first (saturn.local.wedrifid.dev -> 192.168.0.4), saturn's tailnet IP as
+# fallback, same policy as immich. The bot checks browser origins exactly;
+# it accepts https://obelisk.wedrifid.dev only because obelisk-bot sets
+# OBELISKBOT_TRUSTED_ORIGINS, so a renamed vhost needs that changed too.
+# flush_interval: Socket.IO long-polling falls back to streamed responses.
+obelisk.wedrifid.dev {
+	import wedrifid_tailnet
+	reverse_proxy saturn.local.wedrifid.dev:6001 100.104.76.127:6001 {
+		lb_policy first
+		fail_duration 30s
+		flush_interval -1
+	}
+}
+
 # SeaweedFS filer browser — the object store behind Langfuse. Note this filer
 # ALREADY binds 0.0.0.0:8888, so it is reachable from the whole LAN with or
 # without this vhost; the hostname adds convenience, not exposure. It can
