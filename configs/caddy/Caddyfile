@@ -579,6 +579,22 @@ obelisk.wedrifid.dev {
 	}
 }
 
+# ws-scrcpy, the browser view of the Obelisk emulator on saturn (added
+# 2026-12-14). It binds 127.0.0.1:8000 on saturn and is published only by
+# saturn's tailscale serve --http=8000, so the tailnet IP is the only
+# upstream. Served here for HTTPS: its WebCodecs player (VideoDecoder) needs a
+# secure context, and the MSE player freezes on phones at the 10 fps stream.
+# WebSockets pass through reverse_proxy as is. tailscale serve routes by Host
+# (saturn:8000, saturn.tail58546e.ts.net:8000) and answers 404 to a bare-IP
+# Host, hence header_up.
+obelisk-screen.wedrifid.dev {
+	import wedrifid_tailnet
+	reverse_proxy 100.104.76.127:8000 {
+		header_up Host saturn.tail58546e.ts.net:8000
+		flush_interval -1
+	}
+}
+
 # SeaweedFS filer browser — the object store behind Langfuse. Note this filer
 # ALREADY binds 0.0.0.0:8888, so it is reachable from the whole LAN with or
 # without this vhost; the hostname adds convenience, not exposure. It can
