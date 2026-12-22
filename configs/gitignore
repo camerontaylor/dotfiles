@@ -161,6 +161,11 @@ Temporary Items
 # gjc writes generated workspace state next to the project.
 .gjc/
 
+# cq-toolkit writes review-queue evidence (requests, receipts, reports) and
+# analysis output under .cq/ in every repo it reviews. No repo in ~/repos
+# tracked a .cq/ path when this was added (2026-12-22).
+.cq/
+
 # Deliberately NOT ignoring `.claude/` wholesale. Project .claude/ holds tracked
 # content and a blanket rule would silently keep a newly authored skill out of
 # `git status` rather than just hiding scratch. Surveyed 2026-09-14 across
