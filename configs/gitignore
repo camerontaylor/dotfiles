@@ -166,6 +166,14 @@ Temporary Items
 # tracked a .cq/ path when this was added (2026-12-22).
 .cq/
 
+# No trailing slash on purpose: `node_modules/` matches directories only, and
+# worktree setup (Paseo fork/scripts/init-worktree.mjs) links each package's
+# node_modules to the primary checkout as a SYMLINK, which git does not treat
+# as a directory. The slashed form in project .gitignores leaves those links
+# untracked in every worktree. No repo in ~/repos tracked a node_modules path
+# when this was added (2026-12-22).
+node_modules
+
 # Deliberately NOT ignoring `.claude/` wholesale. Project .claude/ holds tracked
 # content and a blanket rule would silently keep a newly authored skill out of
 # `git status` rather than just hiding scratch. Surveyed 2026-09-14 across
