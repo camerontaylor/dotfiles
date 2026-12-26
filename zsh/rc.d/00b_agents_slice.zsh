@@ -56,7 +56,11 @@ fi
 
 # Need systemd user tools for the scope handoff. SSH or early-login shells can
 # lack a reachable user manager; in that case, keep the shell usable.
-if (( ! ${+commands[systemctl]} || ! ${+commands[systemd-run]} )); then
+# zsh itself has to be on PATH too: the handoff execs ${commands[zsh]}, and a zsh
+# started by absolute path from a directory outside PATH leaves that empty, which
+# would exec systemd-run with no command and end the session. The scope probe
+# below runs `true`, so it cannot catch this.
+if (( ! ${+commands[systemctl]} || ! ${+commands[systemd-run]} || ! ${+commands[zsh]} )); then
   return 0
 fi
 
@@ -88,5 +92,6 @@ fi
 
 # Join the slice by re-execing zsh inside a transient scope under agents.slice.
 # --quiet suppresses systemd-run's "Running as unit:" chatter.
-# Exec into $SHELL preserves interactive login semantics.
-exec systemd-run --user --scope --slice=agents.slice --same-dir --quiet --collect -- "$SHELL" -i
+# SHELL is the login preference and can still be bash after launching zsh.
+# Keep the current shell's zsh configuration across the scope handoff.
+exec systemd-run --user --scope --slice=agents.slice --same-dir --quiet --collect -- "${commands[zsh]}" -i
