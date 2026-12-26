@@ -56,7 +56,11 @@ fi
 
 # Need systemd user tools for the scope handoff. SSH or early-login shells can
 # lack a reachable user manager; in that case, keep the shell usable.
-if (( ! ${+commands[systemctl]} || ! ${+commands[systemd-run]} )); then
+# zsh itself has to be on PATH too: the handoff execs ${commands[zsh]}, and a zsh
+# started by absolute path from a directory outside PATH leaves that empty, which
+# would exec systemd-run with no command and end the session. The scope probe
+# below runs `true`, so it cannot catch this.
+if (( ! ${+commands[systemctl]} || ! ${+commands[systemd-run]} || ! ${+commands[zsh]} )); then
   return 0
 fi
 

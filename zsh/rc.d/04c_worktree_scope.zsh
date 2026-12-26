@@ -86,7 +86,8 @@ _agents_worktree_scope_inner() {
     return 0
   fi
 
-  if (( ! ${+commands[systemctl]} || ! ${+commands[systemd-run]} )); then
+  # ${commands[zsh]} is what the handoff execs; empty means no command at all.
+  if (( ! ${+commands[systemctl]} || ! ${+commands[systemd-run]} || ! ${+commands[zsh]} )); then
     return 0
   fi
 
