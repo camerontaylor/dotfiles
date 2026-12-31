@@ -21,6 +21,10 @@ Appreciation has an additional device allowlist. Public tunnel services
 `mcp.wedrifid.dev`, `fred.wedrifid.dev` and `miniflux.wedrifid.dev` keep their
 separate authentication and Cloudflare controls.
 
+`jelly.wedrifid.dev` is a public static games site with no login. It has its own
+tunnel (infra `bin/setup-games-tunnel`) to the loopback-only `:3120` listener,
+which serves `/var/www/jelly` and nothing else.
+
 | Name | Backend |
 |---|---|
 | `ceres.wedrifid.dev` | Host response |
